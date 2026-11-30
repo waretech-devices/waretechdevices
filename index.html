@@ -3,146 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waretech Devices · Herramientas para técnicos audiovisuales</title>
-<meta name="description" content="Herramientas y accesorios diseñados por un técnico de sonido: impresión 3D y electrónica para audiovisuales y makers.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='126 6 148 148'%3E%3Cg fill='none' stroke='%23111' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16'/%3E%3C/g%3E%3Crect x='146' y='26' width='108' height='108' rx='16' fill='%23111'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M182 99V50H212L226 64V74L212 88H182'/%3E%3Ccircle cx='182' cy='110' r='10'/%3E%3C/g%3E%3C/svg%3E">
+<title>Waretech Devices · Accesorios para técnicos audiovisuales</title>
+<meta name="description" content="Accesorios para inalámbricos, redes y cableado de eventos, diseñados por un técnico de sonido e impresos en 3D en Madrid.">
+<meta property="og:title" content="Waretech Devices">
+<meta property="og:description" content="Accesorios para inalámbricos, redes y cableado de eventos, diseñados por un técnico de sonido.">
+<meta property="og:image" content="https://waretechdevices.com/img/hero-uso.jpg">
+<meta property="og:url" content="https://waretechdevices.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='126 6 148 148'%3E%3Cg fill='none' stroke='%231c1f22' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16'/%3E%3C/g%3E%3Crect x='146' y='26' width='108' height='108' rx='16' fill='%231c1f22'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M182 99V50H212L226 64V74L212 88H182'/%3E%3Ccircle cx='182' cy='110' r='10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 
-<!-- Logo reutilizable -->
-<svg width="0" height="0" style="position:absolute">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="logo" viewBox="126 6 148 148">
       <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
         <path d="M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16"/>
       </g>
       <rect x="146" y="26" width="108" height="108" rx="16" fill="currentColor"/>
-      <g fill="none" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" stroke="var(--page)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
         <path d="M182 99V50H212L226 64V74L212 88H182"/><circle cx="182" cy="110" r="10"/>
       </g>
-    </symbol>
-    <symbol id="logo-full" viewBox="0 0 400 160">
-      <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M150 70H100L80 50H54M150 90H100L80 110H54M250 70H300L320 50H346M250 90H300L320 110H346"/>
-        <circle cx="44" cy="50" r="10"/><circle cx="44" cy="110" r="10"/><circle cx="356" cy="50" r="10"/><circle cx="356" cy="110" r="10"/>
-        <path d="M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 110h16M250 50h16M250 110h16"/>
-      </g>
-      <rect x="146" y="26" width="108" height="108" rx="16" fill="currentColor"/>
     </symbol>
   </defs>
 </svg>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><svg><use href="#logo"/></svg>Waretech Devices</a>
-    <nav><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+    <a class="brand" href="./"><svg aria-hidden="true"><use href="#logo"/></svg>Waretech Devices</a>
+    <nav aria-label="Principal">
+      <a href="#productos">Productos</a>
+      <a href="#a-medida">A medida</a>
+      <a href="#sobre-mi">Quién hay detrás</a>
+      <a class="btn" href="#contacto">Contactar</a>
+    </nav>
   </div>
 </header>
 
+<main>
+
 <div class="hero">
-  <svg class="bg"><use href="#logo-full"/></svg>
   <div class="wrap">
-    <div class="kicker">Warehouse technical · Diseñado en el almacén, probado en bolos</div>
-    <h1>Herramientas y accesorios para técnicos audiovisuales.</h1>
-    <p>Diseño piezas impresas en 3D y electrónica para resolver problemas reales del día a día en eventos: montaje, transporte y mantenimiento de equipos.</p>
-    <a class="btn" href="#proyectos">Ver proyectos</a>
-    <a class="btn ghost" href="#contacto">Contactar</a>
+    <div>
+      <h1>Accesorios para el inalámbrico y el cableado de eventos</h1>
+      <p>Diseñados por un técnico de sonido para lo que pasa de verdad en un montaje. Impresos en 3D en PETG y adaptables a tu equipo.</p>
+      <div class="actions">
+        <a class="btn" href="#productos">Ver productos</a>
+        <a class="btn line" href="#a-medida">Pedir una pieza a medida</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/hero-uso.jpg" alt="Base Waretech en un pie de micro con petacas Shure y un micro de mano" width="1200" height="1200">
+      <span class="tape">Petacas escenario</span>
+    </div>
   </div>
 </div>
 
-<section id="proyectos">
+<div class="facts">
   <div class="wrap">
-    <h2>Proyectos</h2>
-    <p class="sub">Algunos están en desarrollo. Si te interesa alguno, avísame y te escribo cuando esté disponible.</p>
+    <div class="fact"><strong>Probado en eventos reales</strong><span>Cada pieza nace de un problema del día a día y se prueba con equipo de verdad.</span></div>
+    <div class="fact"><strong>Hecho en Madrid</strong><span>Diseño y fabricación propios. Envío desde España, en euros.</span></div>
+    <div class="fact"><strong>Adaptable a tu equipo</strong><span>¿Tu modelo no está? Se diseña su funda o su versión.</span></div>
+  </div>
+</div>
 
-    <div class="grid">
+<section id="productos">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Productos</h2>
+      <p>Prototipos funcionales, en uso y a punto de salir. Si te interesa alguno, escríbeme y te aviso cuando esté disponible.</p>
+    </div>
 
-      <!-- PROYECTO: copia este bloque para añadir uno nuevo.
-           Estados: dev = "En desarrollo", idea = "Próximamente", venta = "Disponible" -->
-      <article class="card link">
-        <div class="img"><img src="img/fundas-base.jpg" alt="Base Waretech con fundas para petacas y micro de mano" loading="lazy"></div>
-        <div class="body">
-          <span class="status dev">En desarrollo</span>
-          <h3><a href="productos/fundas-petacas.html">Fundas personalizables para petacas y micros</a></h3>
-          <p>Base de 6 posiciones que se monta en el tubo del pie de micro, con fundas deslizantes e intercambiables para cada modelo de petaca, pinza para micro de mano y ganchos para los cables.</p>
-          <div class="tags"><span class="tag">Shure ADXR</span><span class="tag">Shure ADX1M</span><span class="tag">Shure UR1</span><span class="tag">Impresión 3D</span></div>
-          <div class="cta"><a href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20fundas%20petacas">Me interesa →</a><span class="more">Ver detalles</span></div>
-        </div>
-      </article>
+    <!-- Producto destacado: copia este bloque para añadir otro.
+         Usa class="feature flip" para poner la foto a la derecha. -->
+    <article class="feature">
+      <a class="feature-photo" href="productos/fundas-petacas.html"><img src="img/fundas-base.jpg" alt="Base de seis posiciones con fundas para petacas y pinza de micro" loading="lazy"></a>
+      <div>
+        <span class="state">Prototipo funcional</span>
+        <h3>Fundas para petacas y micros</h3>
+        <p>Una base de 6 posiciones que se monta en el tubo del pie de micro, con fundas intercambiables para cada modelo de petaca y pinza para micro de mano.</p>
+        <ul class="specs">
+          <li><span>Compatible con</span><span>Shure ADXR, ADX1M y UR1</span></li>
+          <li><span>Montaje</span><span>Tubo estándar de pie de micro</span></li>
+          <li><span>Material</span><span>PETG negro</span></li>
+        </ul>
+        <a class="btn" href="productos/fundas-petacas.html">Ver producto</a>
+      </div>
+    </article>
 
-      <article class="card">
-        <div class="img"><img src="img/ethercon-frontal.jpg" alt="Carcasa Waretech adaptador etherCON a RJ45, vista frontal" loading="lazy"></div>
-        <div class="body">
-          <span class="status dev">En desarrollo</span>
-          <h3>Carcasa adaptador etherCON ↔ RJ45</h3>
-          <p>Carcasa robusta para adaptar conectores etherCON a RJ45 estándar, pensada para aguantar el trato de un montaje.</p>
-          <div class="tags"><span class="tag">etherCON</span><span class="tag">RJ45</span><span class="tag">Impresión 3D</span></div>
-          <div class="cta"><a href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20carcasa%20etherCON">Me interesa →</a></div>
-        </div>
-      </article>
+    <article class="feature flip">
+      <div class="feature-photo"><img src="img/ethercon-frontal.jpg" alt="Carcasa adaptador etherCON a RJ45, vista frontal" loading="lazy"></div>
+      <div>
+        <span class="state">Prototipo funcional</span>
+        <h3>Carcasa adaptador etherCON a RJ45</h3>
+        <p>Carcasa en dos mitades para pasar de etherCON a RJ45 estándar, pensada para aguantar el trato de un montaje.</p>
+        <ul class="specs">
+          <li><span>Conectores</span><span>etherCON y RJ45, hembra</span></li>
+          <li><span>Material</span><span>PETG negro</span></li>
+        </ul>
+        <a class="btn" href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20carcasa%20etherCON">Me interesa</a>
+      </div>
+    </article>
+  </div>
+</section>
 
-      <article class="card">
-        <div class="img"><svg><use href="#logo"/></svg></div>
-        <div class="body">
-          <span class="status dev">En desarrollo</span>
-          <h3>Health Monitor</h3>
-          <p>Monitorización en tiempo real de racks durante el evento: temperatura, humedad, consumo y señal WiFi, con un panel central.</p>
-          <div class="tags"><span class="tag">ESP32</span><span class="tag">Electrónica</span><span class="tag">IoT</span></div>
-          <div class="cta"><a href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20Health%20Monitor">Me interesa →</a></div>
-        </div>
-      </article>
+<section id="taller">
+  <div class="wrap">
+    <div class="intro">
+      <h2>En el taller</h2>
+      <p>Electrónica en desarrollo. Saldrá cuando esté probada y certificada.</p>
+    </div>
+    <ul class="bench">
+      <li>
+        <h3>Health Monitor</h3>
+        <p>Monitorización en tiempo real de racks durante el evento: temperatura, humedad, consumo y señal WiFi, en un panel central.</p>
+        <span class="state">En pruebas</span>
+      </li>
+      <li>
+        <h3>Tester XLR y DMX</h3>
+        <p>Comprobador de cables de 3 y 5 pines: continuidad, cortes y cruces de un vistazo.</p>
+        <span class="state later">En diseño</span>
+      </li>
+      <li>
+        <h3>Tester Socapex</h3>
+        <p>Comprobador de mangueras Socapex: continuidad y cruces de los 6 circuitos en segundos.</p>
+        <span class="state later">En diseño</span>
+      </li>
+    </ul>
+  </div>
+</section>
 
-      <article class="card">
-        <div class="img"><svg><use href="#logo"/></svg></div>
-        <div class="body">
-          <span class="status idea">Próximamente</span>
-          <h3>Tester XLR / DMX</h3>
-          <p>Comprobador de cables XLR y DMX de 3 y 5 pines: continuidad, cortes y cruces de pines de un vistazo.</p>
-          <div class="tags"><span class="tag">XLR 3 pines</span><span class="tag">DMX 5 pines</span><span class="tag">Electrónica</span></div>
-          <div class="cta"><a href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20tester%20XLR%2FDMX">Me interesa →</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="img"><svg><use href="#logo"/></svg></div>
-        <div class="body">
-          <span class="status idea">Próximamente</span>
-          <h3>Tester Socapex</h3>
-          <p>Comprobador de mangueras Socapex: continuidad y cruces de los 6 circuitos en segundos.</p>
-          <div class="tags"><span class="tag">Socapex</span><span class="tag">Luces</span><span class="tag">Electrónica</span></div>
-          <div class="cta"><a href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20tester%20Socapex">Me interesa →</a></div>
-        </div>
-      </article>
-
+<section id="a-medida">
+  <div class="wrap">
+    <div class="custom">
+      <div>
+        <h2>¿Necesitas una pieza que no existe?</h2>
+        <p>Fundas para otros modelos de petaca, soportes, carcasas para conectores… Cuéntame qué equipo usas y qué problema quieres resolver.</p>
+      </div>
+      <div class="actions"><a class="btn signal" href="mailto:TU_CORREO@ejemplo.com?subject=Pieza%20a%20medida">Contar mi caso</a></div>
     </div>
   </div>
 </section>
 
 <section id="sobre-mi">
   <div class="wrap about">
+    <h2>Quién hay detrás</h2>
     <div>
-      <h2>Sobre mí</h2>
-    </div>
-    <div>
-      <p>Soy Pablo, técnico de sonido en Madrid. Trabajo con equipos audiovisuales de eventos y, cuando algo no existe o no funciona como debería, lo diseño yo.</p>
-      <p>Todo lo que ves aquí nace de un problema real del almacén o del montaje, y se prueba con equipo de verdad antes de salir del taller.</p>
+      <p>Soy Pablo, técnico de sonido en Madrid. Trabajo a diario con inalámbricos, redes y cableado de eventos, y cuando algo no existe o no funciona como debería, lo diseño yo.</p>
+      <p>Waretech viene de <em>warehouse technical</em>: piezas pensadas en el almacén, donde se prepara y se repara el material, y probadas en el montaje.</p>
     </div>
   </div>
 </section>
 
 <section id="contacto">
-  <div class="wrap">
-    <h2>Contacto</h2>
-    <p class="sub">¿Necesitas una pieza a medida o quieres que te avise cuando salga algo? Escríbeme.</p>
-    <a class="btn" href="mailto:TU_CORREO@ejemplo.com">TU_CORREO@ejemplo.com</a>
+  <div class="wrap contact">
+    <div>
+      <h2>Contacto</h2>
+      <p>Para pedidos, piezas a medida o cualquier duda. Respondo en uno o dos días.</p>
+    </div>
+    <a class="mail" href="mailto:TU_CORREO@ejemplo.com">TU_CORREO@ejemplo.com</a>
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
-    <span>© 2026 Waretech Devices</span>
-    <span>Diseñado e impreso en Madrid</span>
+    <span>© 2026 Waretech Devices, Madrid</span>
+    <span><a href="#productos">Productos</a><a href="#contacto">Contacto</a></span>
   </div>
 </footer>
 

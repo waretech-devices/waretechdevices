@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fundas para petacas y micros · Waretech Devices</title>
 <meta name="description" content="Base para pie de micro con fundas intercambiables para petacas Shure ADXR, ADX1M, UR1 y micro de mano. Todo el inalámbrico ordenado y a mano.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='126 6 148 148'%3E%3Cg fill='none' stroke='%23111' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16'/%3E%3C/g%3E%3Crect x='146' y='26' width='108' height='108' rx='16' fill='%23111'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M182 99V50H212L226 64V74L212 88H182'/%3E%3Ccircle cx='182' cy='110' r='10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='126 6 148 148'%3E%3Cg fill='none' stroke='%231c1f22' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16'/%3E%3C/g%3E%3Crect x='146' y='26' width='108' height='108' rx='16' fill='%231c1f22'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M182 99V50H212L226 64V74L212 88H182'/%3E%3Ccircle cx='182' cy='110' r='10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/estilo.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
         <path d="M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16"/>
       </g>
       <rect x="146" y="26" width="108" height="108" rx="16" fill="currentColor"/>
-      <g fill="none" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" stroke="var(--page)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
         <path d="M182 99V50H212L226 64V74L212 88H182"/><circle cx="182" cy="110" r="10"/>
       </g>
     </symbol>
@@ -27,17 +28,17 @@
 <header>
   <div class="wrap">
     <a class="brand" href="../index.html"><svg><use href="#logo"/></svg>Waretech Devices</a>
-    <nav><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#sobre-mi">Sobre mí</a><a href="../index.html#contacto">Contacto</a></nav>
+    <nav aria-label="Principal"><a href="../index.html#productos">Productos</a><a href="../index.html#a-medida">A medida</a><a href="../index.html#sobre-mi">Quién hay detrás</a><a class="btn" href="../index.html#contacto">Contactar</a></nav>
   </div>
 </header>
 
 <div class="wrap">
-  <a class="back" href="../index.html#proyectos">← Volver a proyectos</a>
+  <a class="back" href="../index.html#productos">Volver a productos</a>
 
   <!-- ===== Cabecera de producto ===== -->
   <div class="product-hero">
     <div class="gallery">
-      <div class="main"><img id="foto" src="../img/fundas/base-angulo.jpg" alt="Base con seis fundas para petacas y pinza para micro de mano"></div>
+      <div class="main"><span class="tape" style="position:absolute;left:20px;bottom:22px;z-index:1">Petacas escenario</span><img id="foto" src="../img/fundas/base-angulo.jpg" alt="Base con seis fundas para petacas y pinza para micro de mano"></div>
       <div class="thumbs">
         <button class="on" data-src="../img/fundas/base-angulo.jpg"><img src="../img/fundas/base-angulo.jpg" alt="Base con fundas, vista en ángulo"></button>
         <button data-src="../img/fundas/uso-petaca-micro.jpg"><img src="../img/fundas/uso-petaca-micro.jpg" alt="Montada en pie de micro con petacas y micro de mano"></button>
@@ -49,7 +50,7 @@
     </div>
 
     <div class="product-info">
-      <span class="status dev">En desarrollo</span>
+      <span class="state">Prototipo funcional</span>
       <h1>Fundas para petacas y micros, en el propio pie de micro</h1>
       <p class="lead">Una base que se coloca en el tubo del pie de micro y fundas intercambiables para cada modelo de petaca. Todo el inalámbrico del escenario ordenado, a mano y sin cajas por el suelo.</p>
       <ul class="checks">
@@ -74,7 +75,6 @@
       <div class="step">
         <img src="../img/fundas/base-vacia.jpg" alt="Base sin fundas" loading="lazy">
         <div class="txt">
-          <span class="n">01 · BASE</span>
           <h3>Se monta en el pie de micro</h3>
           <p>Quitas la jirafa, metes la base por el tubo del pie (vale para el tubo estándar de cualquier pie de micro) y vuelves a ponerla. Todo queda junto al escenario, sin ocupar mesa.</p>
         </div>
@@ -82,7 +82,6 @@
       <div class="step">
         <img src="../img/fundas/funda-ovalada.jpg" alt="Funda para petaca" loading="lazy">
         <div class="txt">
-          <span class="n">02 · FUNDAS</span>
           <h3>Una funda por modelo</h3>
           <p>Cada funda está hecha a medida de una petaca y se desliza en su hueco de la base. Mezcla modelos en la misma base sin problema.</p>
         </div>
@@ -90,7 +89,6 @@
       <div class="step">
         <img src="../img/fundas/pinza-micro.jpg" alt="Pinza para micro de mano" loading="lazy">
         <div class="txt">
-          <span class="n">03 · ACCESORIOS</span>
           <h3>Micro de mano y cables</h3>
           <p>La pinza sujeta un micro de mano en la misma base, y los ganchos de las fundas recogen los cables de diademas e in-ear.</p>
         </div>
@@ -171,7 +169,7 @@
         <h2>¿Te interesa?</h2>
         <p>Todavía no está a la venta. Escríbeme y te aviso en cuanto esté disponible.</p>
       </div>
-      <a class="btn" href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20fundas%20petacas">Me interesa</a>
+      <a class="btn signal" href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20fundas%20petacas">Me interesa</a>
     </div>
   </div>
 </section>
