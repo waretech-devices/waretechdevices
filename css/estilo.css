@@ -71,12 +71,12 @@ nav .btn{padding:9px 18px;color:#fff}
 .hero-photo .tape{position:absolute;left:24px;bottom:28px}
 
 /* Banda de hechos */
-.facts{background:var(--steel);color:#e7e9eb}
+.facts{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
 .facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
 .fact{padding:34px 28px 34px 0}
-.fact + .fact{padding-left:28px;border-left:1px solid var(--steel-2)}
-.fact strong{display:block;font:700 26px/1.1 var(--display);color:#fff;margin-bottom:6px}
-.fact span{color:#aeb5bc;font-size:16px}
+.fact + .fact{padding-left:28px;border-left:1px solid var(--line)}
+.fact strong{display:block;font:700 26px/1.1 var(--display);color:var(--ink);margin-bottom:6px}
+.fact span{color:var(--muted);font-size:16px}
 
 section{padding:96px 0}
 section + section{border-top:1px solid var(--line)}
@@ -170,7 +170,7 @@ table.compat{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)
   .feature.flip .feature-photo{order:0}
   .custom .actions{justify-self:start}
   .facts .wrap{grid-template-columns:1fr}
-  .fact,.fact + .fact{padding:22px 0;border-left:0;border-top:1px solid var(--steel-2)}
+  .fact,.fact + .fact{padding:22px 0;border-left:0;border-top:1px solid var(--line)}
   .fact:first-child{border-top:0}
   .bench li{grid-template-columns:1fr;gap:6px}
   .steps,.uso{grid-template-columns:1fr}
@@ -184,3 +184,51 @@ table.compat{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)
 
 /* subtítulo de sección en páginas de producto */
 .sub{color:var(--muted);font-size:18px;margin-bottom:36px}
+
+/* ===== Portada animada ===== */
+.hero.dark{background:var(--steel);color:#fff;padding:72px 0 88px;position:relative;overflow:hidden}
+.hero.dark::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:44px 44px}
+.hero.dark .wrap{position:relative}
+.hero.dark p{color:#c3c9cf}
+.hero.dark .btn{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.hero.dark .btn:hover{background:#ffcb1f;border-color:#ffcb1f}
+.hero.dark .btn.line{background:transparent;color:#fff;border-color:#6b737b}
+.hero.dark .btn.line:hover{border-color:#fff}
+
+/* entrada del titular, una sola vez */
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;animation:sube .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3) span{animation-delay:.24s}
+.hero .fade{animation:aparece .8s .45s both}
+@keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* pase de fotos */
+.slides{position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:#e9eaed;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.slides figure{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.slides figure.on{opacity:1}
+.slides img{width:100%;height:100%;object-fit:cover}
+.slides .tape{position:absolute;left:22px;bottom:26px}
+.dots{display:flex;gap:8px;margin-top:16px}
+.dots button{width:28px;height:4px;border:0;border-radius:2px;background:#59616a;cursor:pointer;padding:0}
+.dots button.on{background:var(--signal)}
+
+/* cinta que corre: etiquetas como las de una mesa de mezclas */
+.marquee{background:var(--ink);overflow:hidden;padding:18px 0;border-bottom:1px solid #000}
+.marquee .track{display:flex;gap:22px;width:max-content;animation:corre 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee .tape{font-size:19px;transform:rotate(-1.5deg);box-shadow:none;white-space:nowrap}
+.marquee .tape:nth-child(even){transform:rotate(1.5deg)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* lista de piezas */
+.bench a{text-decoration:none}
+.bench a:hover h3{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:5px}
+
+@media (prefers-reduced-motion:reduce){
+  .hero h1 .ln span,.hero .fade{animation:none}
+  .marquee .track{animation:none}
+  .slides figure{transition:none}
+}

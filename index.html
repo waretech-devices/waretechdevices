@@ -44,20 +44,34 @@
 
 <main>
 
-<div class="hero">
+<div class="hero dark">
   <div class="wrap">
     <div>
-      <h1>Accesorios para el inalámbrico y el cableado de eventos</h1>
-      <p>Diseñados por un técnico de sonido para lo que pasa de verdad en un montaje. Impresos en 3D en PETG y adaptables a tu equipo.</p>
-      <div class="actions">
-        <a class="btn" href="#productos">Ver productos</a>
-        <a class="btn line" href="#a-medida">Pedir una pieza a medida</a>
+      <h1><span class="ln"><span>Accesorios para</span></span><span class="ln"><span>el inalámbrico y el</span></span><span class="ln"><span>cableado de eventos</span></span></h1>
+      <div class="fade">
+        <p>Diseñados por un técnico de sonido para lo que pasa de verdad en un montaje. Impresos en 3D en PETG y adaptables a tu equipo.</p>
+        <div class="actions">
+          <a class="btn" href="#productos">Ver productos</a>
+          <a class="btn line" href="#a-medida">Pedir una pieza a medida</a>
+        </div>
       </div>
     </div>
-    <div class="hero-photo">
-      <img src="img/hero-uso.jpg" alt="Base Waretech en un pie de micro con petacas Shure y un micro de mano" width="1200" height="1200">
-      <span class="tape">Petacas escenario</span>
+    <div class="fade">
+      <div class="slides" aria-roledescription="carrusel" aria-label="Fotos de producto">
+        <figure class="on"><img src="img/hero-uso.jpg" alt="Base en un pie de micro con petacas Shure y micro de mano" width="1200" height="1200"><span class="tape">Petacas escenario</span></figure>
+        <figure><img src="img/hero-2.jpg" alt="Micro de mano sujeto en la pinza de la base" width="1200" height="1200" loading="lazy"><span class="tape">Micro de mano</span></figure>
+        <figure><img src="img/hero-3.jpg" alt="Base con petacas emisoras y receptoras" width="1200" height="1200" loading="lazy"><span class="tape">ADX1M + ADXR</span></figure>
+        <figure><img src="img/hero-4.jpg" alt="Base de seis posiciones con fundas" width="1200" height="1200" loading="lazy"><span class="tape">Base 6 posiciones</span></figure>
+      </div>
+      <div class="dots" role="tablist" aria-label="Elegir foto"></div>
     </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span class="tape">ADXR</span><span class="tape">ADX1M</span><span class="tape">UR1</span><span class="tape">Micro de mano</span><span class="tape">etherCON</span><span class="tape">RJ45</span><span class="tape">XLR 3 pines</span><span class="tape">DMX 5 pines</span><span class="tape">Socapex</span><span class="tape">Racks</span><span class="tape">Diademas</span><span class="tape">In-ear</span>
+    <span class="tape">ADXR</span><span class="tape">ADX1M</span><span class="tape">UR1</span><span class="tape">Micro de mano</span><span class="tape">etherCON</span><span class="tape">RJ45</span><span class="tape">XLR 3 pines</span><span class="tape">DMX 5 pines</span><span class="tape">Socapex</span><span class="tape">Racks</span><span class="tape">Diademas</span><span class="tape">In-ear</span>
   </div>
 </div>
 
@@ -72,8 +86,8 @@
 <section id="productos">
   <div class="wrap">
     <div class="intro">
-      <h2>Productos</h2>
-      <p>Prototipos funcionales, en uso y a punto de salir. Si te interesa alguno, escríbeme y te aviso cuando esté disponible.</p>
+      <h2>Producto principal</h2>
+      <p>Prototipo funcional, en uso y a punto de salir. Si te interesa, escríbeme y te aviso cuando esté disponible.</p>
     </div>
 
     <!-- Producto destacado: copia este bloque para añadir otro.
@@ -93,29 +107,21 @@
       </div>
     </article>
 
-    <article class="feature flip">
-      <div class="feature-photo"><img src="img/ethercon-frontal.jpg" alt="Carcasa adaptador etherCON a RJ45, vista frontal" loading="lazy"></div>
-      <div>
-        <span class="state">Prototipo funcional</span>
-        <h3>Carcasa adaptador etherCON a RJ45</h3>
-        <p>Carcasa en dos mitades para pasar de etherCON a RJ45 estándar, pensada para aguantar el trato de un montaje.</p>
-        <ul class="specs">
-          <li><span>Conectores</span><span>etherCON y RJ45, hembra</span></li>
-          <li><span>Material</span><span>PETG negro</span></li>
-        </ul>
-        <a class="btn" href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20carcasa%20etherCON">Me interesa</a>
-      </div>
-    </article>
   </div>
 </section>
 
-<section id="taller">
+<section id="mas">
   <div class="wrap">
     <div class="intro">
-      <h2>En el taller</h2>
-      <p>Electrónica en desarrollo. Saldrá cuando esté probada y certificada.</p>
+      <h2>Más piezas</h2>
+      <p>Lo siguiente que sale del taller. La electrónica saldrá cuando esté probada y certificada.</p>
     </div>
     <ul class="bench">
+      <li>
+        <h3>Carcasa etherCON a RJ45</h3>
+        <p>Carcasa en dos mitades para pasar de etherCON a RJ45 estándar, pensada para aguantar el trato de un montaje. PETG negro.</p>
+        <span class="state">Prototipo funcional</span>
+      </li>
       <li>
         <h3>Health Monitor</h3>
         <p>Monitorización en tiempo real de racks durante el evento: temperatura, humedad, consumo y señal WiFi, en un panel central.</p>
@@ -176,5 +182,25 @@
   </div>
 </footer>
 
+<script>
+  // Pase de fotos de la portada: cambia cada 4 s; se puede elegir con las rayas
+  (function(){
+    const figs=[...document.querySelectorAll('.slides figure')];
+    const dots=document.querySelector('.dots');
+    let i=0, timer;
+    figs.forEach((f,k)=>{
+      const b=document.createElement('button');
+      b.setAttribute('aria-label','Foto '+(k+1));
+      b.onclick=()=>{show(k);restart();};
+      dots.appendChild(b);
+    });
+    function show(k){
+      figs[i].classList.remove('on'); dots.children[i].classList.remove('on');
+      i=k; figs[i].classList.add('on'); dots.children[i].classList.add('on');
+    }
+    function restart(){clearInterval(timer); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>show((i+1)%figs.length),4000);}
+    dots.children[0].classList.add('on'); restart();
+  })();
+</script>
 </body>
 </html>
