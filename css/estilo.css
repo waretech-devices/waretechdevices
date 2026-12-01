@@ -261,3 +261,13 @@ table.compat{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)
 .pcbs figcaption{display:flex;flex-direction:column;gap:4px;margin-top:12px}
 .pcbs figcaption span{color:var(--muted);font-size:16px}
 @media (max-width:900px){.pcbs{grid-template-columns:1fr}}
+
+/* Aviso legal */
+.legal{max-width:780px;padding-bottom:96px}
+.legal h1{font-size:clamp(40px,4.6vw,56px);margin:24px 0 6px}
+.legal .upd{color:var(--muted);font-size:15px;margin-bottom:40px}
+.legal h2{font-size:30px;margin:44px 0 12px}
+.legal p{margin-bottom:14px;color:#3a4046}
+.legal .specs{margin:16px 0 20px}
+.legal a{text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:3px}
+footer span a{color:#e7e9eb}
