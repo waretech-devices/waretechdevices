@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Monitor · Waretech Devices</title>
+<meta name="description" content="Monitorización de racks en eventos: temperatura, humedad y consumo de cada rack en un panel web. Sistema Cerebro + Satélites en formato 19 pulgadas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='126 6 148 148'%3E%3Cg fill='none' stroke='%231c1f22' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16'/%3E%3C/g%3E%3Crect x='146' y='26' width='108' height='108' rx='16' fill='%231c1f22'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M182 99V50H212L226 64V74L212 88H182'/%3E%3Ccircle cx='182' cy='110' r='10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="logo" viewBox="126 6 148 148">
+      <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+        <path d="M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16"/>
+      </g>
+      <rect x="146" y="26" width="108" height="108" rx="16" fill="currentColor"/>
+      <g fill="none" stroke="var(--page)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M182 99V50H212L226 64V74L212 88H182"/><circle cx="182" cy="110" r="10"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg><use href="#logo"/></svg>Waretech Devices</a>
+    <nav aria-label="Principal"><a href="../index.html#productos">Productos</a><a href="../index.html#a-medida">A medida</a><a href="../index.html#sobre-mi">Quién hay detrás</a><a class="btn" href="../index.html#contacto">Contactar</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <a class="back" href="../index.html#mas">Volver a productos</a>
+
+  <div class="product-hero">
+    <div class="gallery wide">
+      <div class="main"><span class="tape" style="position:absolute;left:20px;bottom:22px;z-index:1">Cerebro</span><img id="foto" src="../img/health/cerebro-foto-frontal.jpg" alt="Cerebro montado en rack: antena, 8 indicadores y entrada powerCON"></div>
+      <div class="thumbs">
+        <button class="on" data-src="../img/health/cerebro-foto-frontal.jpg"><img src="../img/health/cerebro-foto-frontal.jpg" alt="Cerebro montado en rack: antena, 8 indicadores y entrada powerCON"></button>
+        <button data-src="../img/health/cerebro-34.jpg"><img src="../img/health/cerebro-34.jpg" alt="Render de la caja del Cerebro, formato rack de 19 pulgadas"></button>
+        <button data-src="../img/health/satelite-34.jpg"><img src="../img/health/satelite-34.jpg" alt="Render de la caja del Satélite, 1U de 19 pulgadas"></button>
+        <button data-src="../img/health/panel.jpg"><img src="../img/health/panel.jpg" alt="Panel web del Health Monitor con los racks monitorizados"></button>
+        <button data-src="../img/health/cerebro-foto-superior.jpg"><img src="../img/health/cerebro-foto-superior.jpg" alt="Cerebro visto desde arriba, con la rejilla de ventilación"></button>
+        <button data-src="../img/health/cerebro-frente.jpg"><img src="../img/health/cerebro-frente.jpg" alt="Render del frontal del Cerebro"></button>
+        <button data-src="../img/health/satelite-frente.jpg"><img src="../img/health/satelite-frente.jpg" alt="Render del frontal del Satélite"></button>
+        <button data-src="../img/health/cerebro-interior.jpg"><img src="../img/health/cerebro-interior.jpg" alt="Render del interior de la caja del Cerebro"></button>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <span class="state">En pruebas</span>
+      <h1>Health Monitor: todos los racks del evento en una sola pantalla</h1>
+      <p class="lead">Un satélite en cada rack mide temperatura, humedad y consumo eléctrico, y lo envía a una unidad central, el Cerebro. Desde cualquier móvil o portátil conectado a la red del evento ves el estado de todo el sistema y te enteras de un problema antes de que afecte al show.</p>
+      <ul class="checks">
+        <li><strong>Hasta 8 racks</strong> vigilados a la vez desde un mismo Cerebro.</li>
+        <li><strong>Temperatura y humedad</strong> dentro de cada rack, con su evolución en el tiempo.</li>
+        <li><strong>Consumo eléctrico</strong>: tensión, corriente y factor de potencia.</li>
+        <li><strong>Alertas en el panel</strong> en cuanto un valor se sale de rango.</li>
+        <li><strong>Formato rack de 19"</strong>: se monta como un equipo más.</li>
+      </ul>
+      <a class="btn" href="health-monitor-demo.html" target="_blank" rel="noopener">Ver la demo del panel</a>
+      <a class="btn line" href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20Health%20Monitor">Me interesa</a>
+      <p class="note">Prototipo funcional en fase de pruebas en eventos reales. Saldrá a la venta cuando supere las pruebas y la certificación.</p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <p class="sub">Dos tipos de equipo y un panel web. No hace falta instalar nada en el ordenador.</p>
+    <div class="steps">
+      <div class="step">
+        <img src="../img/health/satelite-34.jpg" alt="Caja del Satélite" loading="lazy">
+        <div class="txt">
+          <h3>Un satélite en cada rack</h3>
+          <p>Va atornillado en el rack como cualquier equipo. Mide la temperatura y la humedad del interior y el consumo eléctrico, y envía las lecturas al Cerebro cada pocos segundos.</p>
+        </div>
+      </div>
+      <div class="step">
+        <img src="../img/health/cerebro-34.jpg" alt="Caja del Cerebro" loading="lazy">
+        <div class="txt">
+          <h3>El Cerebro lo recoge todo</h3>
+          <p>Recibe los datos de los satélites por radio (ESP-NOW), sin cables entre racks. En el frontal, un indicador por satélite te dice de un vistazo cuáles están conectados.</p>
+        </div>
+      </div>
+      <div class="step">
+        <img src="../img/health/panel.jpg" alt="Panel web del Health Monitor" loading="lazy">
+        <div class="txt">
+          <h3>Lo ves desde el navegador</h3>
+          <p>El Cerebro se conecta a la red WiFi del evento y sirve un panel web. Ábrelo desde el móvil, la tablet o el portátil de control y tendrás todos los racks en una pantalla.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>El panel</h2>
+    <p class="sub">Una tarjeta por rack con sus lecturas en directo y la tendencia de temperatura. Puedes renombrar cada rack, ordenarlos y fijar arriba el que más te preocupa.</p>
+    <a class="panel-shot" href="health-monitor-demo.html" target="_blank" rel="noopener">
+      <img src="../img/health/panel.jpg" alt="Panel web con ocho racks monitorizados y una alerta de temperatura" loading="lazy">
+      <span class="tape">Abrir la demo</span>
+    </a>
+    <p class="note">La demo usa datos simulados. A los pocos segundos salta una alerta de temperatura para que veas cómo avisa.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="box">
+      <h3>Cerebro</h3>
+      <p>La unidad central. Recibe los datos de hasta 8 satélites y sirve el panel web.</p>
+      <ul class="specs">
+        <li><span>Controlador</span><span>ESP32 con antena externa</span></li>
+        <li><span>Comunicación</span><span>ESP-NOW con los satélites, WiFi con el panel</span></li>
+        <li><span>Capacidad</span><span>Hasta 8 satélites</span></li>
+        <li><span>Configuración</span><span>Archivo en tarjeta microSD</span></li>
+        <li><span>Frontal</span><span>8 indicadores de satélite y estado general</span></li>
+        <li><span>Alimentación</span><span>powerCON</span></li>
+        <li><span>Formato</span><span>Rack de 19", 1U</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Satélite</h3>
+      <p>Uno por rack. Mide y envía sin que tengas que tocarlo durante el evento.</p>
+      <ul class="specs">
+        <li><span>Controlador</span><span>ESP32 con antena externa</span></li>
+        <li><span>Sensor ambiental</span><span>Temperatura y humedad</span></li>
+        <li><span>Medida eléctrica</span><span>Módulo PZEM: tensión, corriente y factor de potencia</span></li>
+        <li><span>Señal</span><span>Nivel de recepción con el Cerebro</span></li>
+        <li><span>Estado</span><span>LED bicolor en el frontal</span></li>
+        <li><span>Alimentación</span><span>powerCON</span></li>
+        <li><span>Formato</span><span>1U de 19", ocupa el ancho completo</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>La electrónica</h2>
+    <p class="sub">Placas diseñadas desde cero para este sistema, con el sello de la marca en la serigrafía.</p>
+    <div class="pcbs">
+      <figure>
+        <img src="../img/health/pcb-cerebro.jpg" alt="Diseño de la placa del Cerebro: ESP32, lector microSD y ocho indicadores" loading="lazy">
+        <figcaption><strong>Placa del Cerebro</strong><span>ESP32 con antena externa, lector microSD para la configuración, regulador de 3,3 V y un indicador por satélite.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="../img/health/pcb-satelite.jpg" alt="Diseño de la placa del Satélite: ESP32, sensor de temperatura y humedad y conexión al medidor" loading="lazy">
+        <figcaption><strong>Placa del Satélite</strong><span>ESP32 con antena externa, sensor de temperatura y humedad, conexión al medidor PZEM y LED de estado.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="box">
+      <h3>Pensado para el directo</h3>
+      <p>En un evento, un rack que se calienta o un circuito cargado de más se nota cuando ya ha fallado algo. Con el Health Monitor ves la tendencia en tiempo real y puedes actuar antes: abrir el rack, repartir carga o revisar la ventilación.</p>
+    </div>
+    <div class="box">
+      <h3>Solo avisa, no actúa</h3>
+      <p>El sistema mide y avisa, pero no corta ni modifica nada en tus equipos. Las decisiones las sigue tomando el técnico, con datos en la mano.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>¿Te interesa para tus eventos?</h2>
+        <p>Está en fase de pruebas. Escríbeme y te aviso cuando esté disponible, o cuéntame qué necesitas vigilar en tus racks.</p>
+      </div>
+      <a class="btn signal" href="mailto:TU_CORREO@ejemplo.com?subject=Me%20interesa%3A%20Health%20Monitor">Me interesa</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Waretech Devices</span>
+    <span>Diseñado e impreso en Madrid</span>
+  </div>
+</footer>
+
+<script>
+  // Galería: al pulsar una miniatura cambia la foto grande
+  document.querySelectorAll('.thumbs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.getElementById('foto').src = b.dataset.src;
+      document.getElementById('foto').alt = b.querySelector('img').alt;
+      document.querySelectorAll('.thumbs button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+  document.querySelectorAll('.pieza').forEach(f => f.addEventListener('click', () => f.classList.toggle('on')));
+</script>
+</body>
+</html>

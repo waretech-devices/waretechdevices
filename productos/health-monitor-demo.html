@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo del panel · Health Monitor · Waretech Devices</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Barlow";src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Barlow";src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700}
+</style>
+<style>
+  :root{
+    --bg:#020101;
+    --panel:#110a0a;
+    --panel-2:#160d0d;
+    --line:#3d1414;
+    --text:#f5ecec;
+    --muted:#8c6b6b;
+    --green:#ff1a1a;
+    --green-dim:#230707;
+    --amber:#f2f2f2;
+    --amber-dim:#2b2b2b;
+    --red:#ff5c5c;
+    --red-dim:#230707;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:'Barlow',system-ui,sans-serif;
+    --disp:'Barlow Condensed',var(--sans);
+  }
+  *{box-sizing:border-box;}
+  html{font-size:17px;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 50% 0%, #200707 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    padding:0 0 70px;
+  }
+
+  /* ============ BOOT OVERLAY ============ */
+  #boot{
+    position:fixed;inset:0;background:var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    z-index:50;transition:opacity .6s ease, visibility .6s;
+  }
+  #boot.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  .boot-mark{
+    font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:.28em;
+    color:var(--muted);margin-bottom:30px;text-transform:uppercase;
+  }
+  .boot-mark b{color:var(--green);}
+  .boot-pulse{width:320px;height:80px;margin-bottom:34px;}
+  .boot-status{
+    font-family:var(--mono);font-size:18px;color:var(--text);min-height:26px;
+    margin-bottom:20px;letter-spacing:.02em;
+  }
+  .boot-bar{width:400px;height:4px;background:var(--line);border-radius:2px;overflow:hidden;}
+  .boot-bar i{display:block;height:100%;width:0%;background:var(--green);transition:width .3s ease;box-shadow:0 0 16px var(--green);}
+  .boot-sub{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:16px;}
+
+  /* ============ HEADER ============ */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:30px 52px;border-bottom:1px solid var(--line);
+    flex-wrap:wrap;gap:18px;
+  }
+  .tb-left{display:flex;align-items:center;gap:16px;}
+  .mark{
+    width:56px;height:56px;border-radius:12px;
+    background:var(--panel-2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    padding:8px 10px;
+  }
+  .mark img{width:100%;height:100%;object-fit:contain;}
+  .tb-title{font-family:var(--disp);font-weight:600;font-size:25px;}
+  .tb-title span{display:block;font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400;margin-top:3px;}
+  .tb-right{display:flex;align-items:center;gap:34px;font-family:var(--mono);font-size:15px;color:var(--muted);flex-wrap:wrap;}
+  .tb-stat b{color:var(--text);font-weight:600;}
+  .status-pill{
+    display:flex;align-items:center;gap:9px;padding:9px 18px;
+    border-radius:24px;background:var(--green-dim);border:1px solid #5c1414;
+    color:var(--green);font-size:14.5px;font-weight:600;
+  }
+  .status-pill .d{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blip 1.6s infinite;}
+  @keyframes blip{50%{opacity:.4;}}
+
+  /* ============ SUMMARY STRIP ============ */
+  .summary{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border-bottom:1px solid var(--line);
+  }
+  .sum-cell{background:var(--panel);padding:26px 52px;}
+  .sum-cell .lbl{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px;}
+  .sum-cell .val{font-family:var(--disp);font-size:44px;font-weight:600;letter-spacing:-.01em;}
+  .sum-cell .val.ok{color:var(--green);text-shadow:0 0 14px rgba(255,26,26,.6);}
+  .sum-cell .val.warn{color:var(--amber);}
+  @media (max-width:1100px){.summary{grid-template-columns:repeat(2,1fr);}}
+
+  /* ============ MAIN CONTENT ============ */
+  .content{padding:40px 52px 0;}
+  .section-title{
+    font-family:var(--mono);font-size:13px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.12em;margin:0 0 20px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .section-title::after{content:'';flex:1;height:1px;background:var(--line);}
+
+  .racks{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));
+    gap:22px;margin-bottom:48px;
+  }
+  .rack{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:26px 28px;transition:border-color .3s;
+  }
+  .rack.warn{border-color:#4a4a4a;box-shadow:0 0 0 1px #4a4a4a inset;}
+  .rack-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+  .rack-id{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:3px;}
+  .rack-name{font-family:var(--disp);font-weight:600;font-size:24px;}
+  .rack-loc{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:4px;}
+  .editable{
+    outline:none;border-radius:5px;padding:2px 5px;margin:-2px -5px;
+    border:1px dashed transparent;cursor:text;transition:.15s;
+  }
+  .editable:hover{border-color:var(--line);}
+  .editable:focus{border-color:var(--green);background:var(--panel-2);}
+  .rack-head .edit-hint{font-family:var(--mono);font-size:9.5px;color:var(--muted);opacity:0;transition:.15s;margin-top:6px;}
+  .rack-head:hover .edit-hint{opacity:1;}
+  .rack-controls{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+  .pin-btn{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;width:30px;height:30px;font-size:14px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:.15s;
+  }
+  .pin-btn:hover{border-color:var(--green);color:var(--green);}
+  .pin-btn.pinned{border-color:var(--green);color:var(--green);background:var(--green-dim);}
+  .drag-handle{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;width:30px;height:30px;font-size:15px;cursor:grab;
+    display:flex;align-items:center;justify-content:center;transition:.15s;
+    user-select:none;letter-spacing:-2px;
+  }
+  .drag-handle:hover{border-color:var(--green);color:var(--green);}
+  .drag-handle:active{cursor:grabbing;}
+  .rack{transition:border-color .3s, transform .15s, opacity .15s;}
+  .rack.dragging{opacity:.4;}
+  .rack.drag-over{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset;}
+  .rack-state{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--green);padding:6px 12px;border-radius:20px;background:var(--green-dim);}
+  .rack-state .d{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);}
+  .rack.warn .rack-state{color:var(--amber);background:var(--amber-dim);}
+  .rack.warn .rack-state .d{background:var(--amber);box-shadow:0 0 10px var(--amber);}
+
+  .trace{width:100%;height:70px;display:block;margin-bottom:18px;}
+  .trace path{fill:none;stroke:var(--green);stroke-width:2;filter:drop-shadow(0 0 6px rgba(255,26,26,.85));}
+  .rack.warn .trace path{stroke:var(--amber);filter:drop-shadow(0 0 6px rgba(242,242,242,.85));}
+
+  .vitals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 12px;margin-bottom:16px;}
+  .vital{border-top:1px solid var(--line);padding-top:12px;}
+  .vital .v-lbl{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:5px;}
+  .vital .v-val{font-family:var(--disp);font-size:30px;font-weight:600;margin-top:4px;letter-spacing:-.01em;}
+  .vital .v-val.warn{color:var(--amber);}
+  .vital .v-val.ok{color:var(--text);}
+  .vital .v-unit{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:400;margin-left:2px;}
+
+  .bars{display:flex;align-items:flex-end;gap:2px;height:12px;}
+  .bars i{width:3px;background:var(--line);border-radius:1px;}
+  .bars i.on{background:var(--green);}
+  .rack.warn .bars i.on{background:var(--amber);}
+  .bars i:nth-child(1){height:30%;} .bars i:nth-child(2){height:50%;}
+  .bars i:nth-child(3){height:70%;} .bars i:nth-child(4){height:100%;}
+
+  .rack-foot{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+
+  /* ============ ALERTS ============ */
+  .alerts{padding-bottom:50px;}
+  .alert-item{
+    display:flex;align-items:center;gap:16px;padding:20px 24px;
+    border-radius:14px;margin-bottom:12px;font-size:16px;
+    background:var(--amber-dim);border:1px solid #4a4a4a;
+  }
+  .alert-item .ic{font-size:22px;}
+  .alert-item b{font-weight:600;}
+  .alert-item .desc{flex:1;color:var(--text);}
+  .alert-item .desc small{display:block;color:var(--muted);font-size:13px;margin-top:4px;font-family:var(--mono);}
+  .alert-item .time{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap;}
+  .alert-item.ok{background:var(--green-dim);border-color:#5c1414;color:var(--muted);}
+</style>
+</head>
+<body>
+
+  <!-- BOOT OVERLAY -->
+  <div id="boot">
+    <div style="height:120px;margin-bottom:24px"><svg viewBox="126 6 148 148" style="height:100%;width:auto;color:#f5ecec" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16"/></g><rect x="146" y="26" width="108" height="108" rx="16" fill="currentColor"/><g fill="none" stroke="#020101" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M182 99V50H212L226 64V74L212 88H182"/><circle cx="182" cy="110" r="10"/></g></svg></div>
+    <div class="boot-mark"><b>CEREBRO</b></div>
+    <svg class="boot-pulse" viewBox="0 0 220 60" id="bootTrace">
+      <path d="M0,30 L60,30 L72,10 L84,50 L96,30 L220,30" fill="none" stroke="#ff1a1a" stroke-width="2" style="filter:drop-shadow(0 0 10px #ff1a1a)"/>
+    </svg>
+    <div class="boot-status" id="bootStatus">Leyendo config.json...</div>
+    <div class="boot-bar"><i id="bootBarFill"></i></div>
+    <div class="boot-sub" id="bootSub">config.json encontrado · SSID: Evento_WiFi</div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="mark"><svg viewBox="126 6 148 148" style="height:100%;width:auto;color:#f5ecec" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M170 14v16M190 14v16M210 14v16M230 14v16M170 130v16M190 130v16M210 130v16M230 130v16M134 50h16M134 70h16M134 90h16M134 110h16M250 50h16M250 70h16M250 90h16M250 110h16"/></g><rect x="146" y="26" width="108" height="108" rx="16" fill="currentColor"/><g fill="none" stroke="#110a0a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M182 99V50H212L226 64V74L212 88H182"/><circle cx="182" cy="110" r="10"/></g></svg></div>
+      <div class="tb-title">Cerebro — AV Health Monitor<span>Demo con datos simulados</span></div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-stat">IP <b>192.168.1.1</b></div>
+      <div class="tb-stat">Hora <b id="clock">--:--:--</b></div>
+      <div class="status-pill"><span class="d"></span> 8/8 satélites online</div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="sum-cell"><div class="lbl">Satélites online</div><div class="val ok">8 / 8</div></div>
+    <div class="sum-cell"><div class="lbl">Temp. media</div><div class="val" id="sumTemp">34°C</div></div>
+    <div class="sum-cell"><div class="lbl">Alertas activas</div><div class="val ok" id="sumAlerts">0</div></div>
+    <div class="sum-cell"><div class="lbl">Tiempo activo</div><div class="val" id="sumUptime">00:00:00</div></div>
+  </div>
+
+  <div class="content">
+    <div class="section-title">Racks monitorizados</div>
+    <div class="racks" id="racks"></div>
+
+    <div class="section-title">Alertas</div>
+    <div class="alerts" id="alerts"></div>
+  </div>
+
+<script>
+const SATS = [
+  {id:'A4CF-0A1E', name:'Micro-01', loc:'Rack Audio',   base:33},
+  {id:'A4CF-0A22', name:'Micro-02', loc:'Rack Audio',   base:31},
+  {id:'A4CF-0B07', name:'Stage-01', loc:'Escenario',    base:29},
+  {id:'A4CF-0B11', name:'Stage-02', loc:'Escenario',    base:30},
+  {id:'A4CF-0D12', name:'Stage-03', loc:'Escenario',    base:28},
+  {id:'A4CF-0C03', name:'Luces-01', loc:'Rack Luces',   base:38},
+  {id:'A4CF-0C19', name:'Luces-02', loc:'Rack Luces',   base:36},
+  {id:'A4CF-0D05', name:'FOH-01',   loc:'Mesa FOH',     base:27},
+];
+
+let history = {};
+let extra = {}; // humedad, voltaje, corriente, pf, rssi por satélite
+SATS.forEach(s=>{
+  history[s.id] = Array.from({length:28}, ()=>s.base + (Math.random()*2-1));
+  extra[s.id] = {
+    hum: 40 + Math.random()*20,
+    volt: 228 + Math.random()*6,
+    curr: 0.7 + Math.random()*1.4,
+    pf: 0.88 + Math.random()*0.1,
+    rssi: -35 - Math.random()*30,
+  };
+});
+
+function sparkPath(vals){
+  const w=100, h=30, min=Math.min(...vals)-1, max=Math.max(...vals)+1;
+  const pts = vals.map((v,i)=>{
+    const x = (i/(vals.length-1))*w;
+    const y = h - ((v-min)/(max-min||1))*h;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  return 'M' + pts.join(' L');
+}
+
+function signalBars(rssi){
+  const strength = rssi > -50 ? 4 : rssi > -60 ? 3 : rssi > -70 ? 2 : 1;
+  let out = '';
+  for(let i=1;i<=4;i++) out += `<i class="${i<=strength?'on':''}"></i>`;
+  return out;
+}
+
+function pinRack(id){
+  const idx = SATS.findIndex(x=>x.id===id);
+  if(idx <= 0) return;
+  const [sat] = SATS.splice(idx, 1);
+  SATS.unshift(sat);
+  renderRackShells();
+  refreshAllVitals();
+}
+
+function renderRackShells(){
+  document.getElementById('racks').innerHTML = SATS.map(s=>`
+    <div class="rack" id="rack-${s.id}">
+      <div class="rack-head">
+        <div>
+          <div class="rack-id">ID ${s.id}</div>
+          <div class="rack-name editable" contenteditable="true" spellcheck="false" data-key="${s.id}" data-field="name">${s.name}</div>
+          <div class="rack-loc editable" contenteditable="true" spellcheck="false" data-key="${s.id}" data-field="loc">${s.loc}</div>
+          <div class="edit-hint">✎ nombre y ubicación editables</div>
+        </div>
+        <div class="rack-controls">
+          <div class="drag-handle" draggable="true" title="Arrastra para reordenar">⠿</div>
+          <button class="pin-btn ${s.id===SATS[0].id?'pinned':''}" onclick="pinRack('${s.id}')" title="Poner esta tarjeta primero">📌</button>
+          <div class="rack-state" id="state-${s.id}"><span class="d"></span>OK</div>
+        </div>
+      </div>
+      <svg class="trace" viewBox="0 0 100 30" preserveAspectRatio="none">
+        <path id="path-${s.id}" d=""/>
+      </svg>
+      <div class="vitals" id="vitals-${s.id}"></div>
+      <div class="rack-foot"><span>ESP-NOW · ${s.id}</span><span id="upd-${s.id}">actualizado ahora</span></div>
+    </div>`).join('');
+
+  document.querySelectorAll('.editable').forEach(el=>{
+    el.addEventListener('keydown', e=>{
+      if(e.key==='Enter'){ e.preventDefault(); el.blur(); }
+    });
+    el.addEventListener('blur', ()=>{
+      const sat = SATS.find(x=>x.id===el.dataset.key);
+      if(!sat) return;
+      const val = el.textContent.trim();
+      sat[el.dataset.field] = val || sat[el.dataset.field];
+      el.textContent = sat[el.dataset.field];
+    });
+  });
+
+  attachDragHandlers();
+}
+
+let draggedId = null;
+
+function attachDragHandlers(){
+  document.querySelectorAll('.drag-handle').forEach(handle=>{
+    handle.addEventListener('dragstart', e=>{
+      const card = handle.closest('.rack');
+      draggedId = card.id.replace('rack-','');
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    handle.addEventListener('dragend', ()=>{
+      document.querySelectorAll('.rack').forEach(c=>c.classList.remove('dragging','drag-over'));
+    });
+  });
+
+  document.querySelectorAll('.rack').forEach(card=>{
+    card.addEventListener('dragover', e=>{
+      e.preventDefault();
+      if(card.id !== `rack-${draggedId}`) card.classList.add('drag-over');
+    });
+    card.addEventListener('dragleave', ()=>card.classList.remove('drag-over'));
+    card.addEventListener('drop', e=>{
+      e.preventDefault();
+      card.classList.remove('drag-over');
+      const targetId = card.id.replace('rack-','');
+      if(!draggedId || draggedId === targetId) return;
+      const fromIdx = SATS.findIndex(x=>x.id===draggedId);
+      const toIdx = SATS.findIndex(x=>x.id===targetId);
+      const [sat] = SATS.splice(fromIdx, 1);
+      SATS.splice(toIdx, 0, sat);
+      renderRackShells();
+      refreshAllVitals();
+    });
+  });
+}
+
+function refreshRackVitals(s){
+  const temp = history[s.id][history[s.id].length-1];
+  const warn = temp >= 50;
+  const e = extra[s.id];
+
+  document.getElementById(`rack-${s.id}`).classList.toggle('warn', warn);
+  document.getElementById(`state-${s.id}`).innerHTML = `<span class="d"></span>${warn?'ALERTA':'OK'}`;
+  document.getElementById(`path-${s.id}`).setAttribute('d', sparkPath(history[s.id]));
+
+  document.getElementById(`vitals-${s.id}`).innerHTML = `
+    <div class="vital">
+      <div class="v-lbl">Temperatura</div>
+      <div class="v-val ${warn?'warn':'ok'}">${temp.toFixed(0)}<span class="v-unit">°C</span></div>
+    </div>
+    <div class="vital">
+      <div class="v-lbl">Humedad</div>
+      <div class="v-val ok">${e.hum.toFixed(0)}<span class="v-unit">%</span></div>
+    </div>
+    <div class="vital">
+      <div class="v-lbl">Corriente</div>
+      <div class="v-val ok">${e.curr.toFixed(1)}<span class="v-unit">A</span></div>
+    </div>
+    <div class="vital">
+      <div class="v-lbl">Voltaje</div>
+      <div class="v-val ok">${e.volt.toFixed(0)}<span class="v-unit">V</span></div>
+    </div>
+    <div class="vital">
+      <div class="v-lbl">Factor de potencia</div>
+      <div class="v-val ok">${e.pf.toFixed(2)}</div>
+    </div>
+    <div class="vital">
+      <div class="v-lbl">Señal WiFi</div>
+      <div class="v-val ok" style="display:flex;align-items:baseline;gap:8px;">
+        <span class="bars">${signalBars(e.rssi)}</span>
+        <span class="v-unit" style="font-size:13px;">${e.rssi.toFixed(0)}dBm</span>
+      </div>
+    </div>`;
+}
+
+function refreshAllVitals(){
+  SATS.forEach(s=>refreshRackVitals(s));
+}
+
+function renderAlerts(list){
+  if(list.length===0){
+    document.getElementById('alerts').innerHTML = `<div class="alert-item ok"><span class="ic">✓</span><div class="desc">Todos los racks dentro de rango normal</div></div>`;
+    return;
+  }
+  document.getElementById('alerts').innerHTML = list.map(a=>`
+    <div class="alert-item">
+      <span class="ic">⚠</span>
+      <div class="desc"><b>${a.rack}</b>: ${a.msg}<small>${a.detail}</small></div>
+      <div class="time">${a.time}</div>
+    </div>`).join('');
+}
+
+let activeAlerts = [];
+
+function tick(){
+  SATS.forEach(s=>{
+    const arr = history[s.id];
+    let last = arr[arr.length-1];
+    let next = last + (Math.random()*1.6-0.8);
+    next = Math.max(24, Math.min(next, 55));
+    arr.push(next); arr.shift();
+
+    const e = extra[s.id];
+    e.hum = Math.max(30, Math.min(70, e.hum + (Math.random()*2-1)));
+    e.volt = Math.max(215, Math.min(235, e.volt + (Math.random()*1-0.5)));
+    e.curr = Math.max(0.3, Math.min(3.5, e.curr + (Math.random()*0.3-0.15)));
+    e.pf = Math.max(0.75, Math.min(0.99, e.pf + (Math.random()*0.02-0.01)));
+  });
+  refreshAllVitals();
+  const temps = SATS.map(s=>history[s.id][history[s.id].length-1]);
+  document.getElementById('sumTemp').textContent = Math.round(temps.reduce((a,b)=>a+b,0)/temps.length) + '°C';
+}
+
+function startClock(){
+  const t0 = Date.now();
+  setInterval(()=>{
+    const now = new Date();
+    document.getElementById('clock').textContent = now.toLocaleTimeString('es-ES');
+    const s = Math.floor((Date.now()-t0)/1000);
+    const hh = String(Math.floor(s/3600)).padStart(2,'0');
+    const mm = String(Math.floor((s%3600)/60)).padStart(2,'0');
+    const ss = String(s%60).padStart(2,'0');
+    document.getElementById('sumUptime').textContent = `${hh}:${mm}:${ss}`;
+  }, 1000);
+}
+
+// ---- boot sequence (visual) ----
+const BOOT_STEPS = [
+  {p:15, s:'Leyendo config.json...', sub:'MicroSD OK · 7.4GB libres'},
+  {p:35, s:'config.json encontrado', sub:'SSID guardado: Evento_WiFi'},
+  {p:55, s:'Conectando a Evento_WiFi...', sub:'IP asignada: 192.168.1.1'},
+  {p:70, s:'Servidor web + MQTT iniciados', sub:':80 · :1883'},
+  {p:85, s:'Esperando satélites... 8/8', sub:'Todos respondieron por ESP-NOW'},
+  {p:100, s:'Sistema operativo', sub:'Dashboard listo'},
+];
+
+function runBoot(){
+  let i = 0;
+  const bar = document.getElementById('bootBarFill');
+  const status = document.getElementById('bootStatus');
+  const sub = document.getElementById('bootSub');
+  const step = ()=>{
+    if(i >= BOOT_STEPS.length){
+      setTimeout(()=>{
+        document.getElementById('boot').classList.add('hide');
+        renderRackShells(); refreshAllVitals();
+        renderAlerts([]);
+        startClock();
+        setInterval(tick, 1800);
+        setTimeout(triggerAlert, 6000);
+      }, 400);
+      return;
+    }
+    const st = BOOT_STEPS[i];
+    bar.style.width = st.p + '%';
+    status.textContent = st.s;
+    sub.textContent = st.sub;
+    i++;
+    setTimeout(step, 480);
+  };
+  step();
+}
+
+function triggerAlert(){
+  const arr = history['A4CF-0A1E'];
+  arr[arr.length-1] = 52;
+  refreshRackVitals(SATS.find(x=>x.id==='A4CF-0A1E'));
+  const now = new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  activeAlerts.unshift({rack:SATS.find(x=>x.id==='A4CF-0A1E').name, msg:'Temperatura alta (52°C)', detail:'Solo aviso — sin ventilador, revisar el rack manualmente', time:now});
+  renderAlerts(activeAlerts);
+  document.getElementById('sumAlerts').textContent = activeAlerts.length;
+  document.getElementById('sumAlerts').className = 'val warn';
+}
+
+runBoot();
+</script>
+</body>
+</html>
