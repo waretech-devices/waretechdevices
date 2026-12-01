@@ -130,7 +130,7 @@ footer a:hover{text-decoration:underline}
 .product-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;padding:24px 0 88px}
 .gallery .main{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#e9eaed;aspect-ratio:1/1}
 .gallery .main img{width:100%;height:100%;object-fit:contain}
-.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .thumbs button{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#e9eaed;cursor:pointer;aspect-ratio:1/1;padding:0}
 .thumbs button img{width:100%;height:100%;object-fit:cover}
 .thumbs button.on{outline:3px solid var(--ink);outline-offset:1px}
@@ -232,3 +232,15 @@ table.compat{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)
   .marquee .track{animation:none}
   .slides figure{transition:none}
 }
+
+/* Las piezas (renders) */
+.piezas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pieza{margin:0}
+.pz-img{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#eceef0;cursor:pointer}
+.pz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.pz-img .alt{opacity:0}
+.pieza:hover .alt,.pieza.on .alt{opacity:1}
+.pieza figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.pieza figcaption span{color:var(--muted);font-size:15px}
+@media (max-width:900px){.piezas{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.pz-img img{transition:none}}
