@@ -271,3 +271,9 @@ table.compat{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)
 .legal .specs{margin:16px 0 20px}
 .legal a{text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:3px}
 footer span a{color:#e7e9eb}
+
+@media (max-width:720px){
+  .compat th,.compat td{padding-right:10px;font-size:15px}
+  .ok,.soon{white-space:normal}
+  .product-info .btn + .btn{margin:10px 0 0}
+}
