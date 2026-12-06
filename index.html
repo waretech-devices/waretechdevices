@@ -172,9 +172,12 @@
   <div class="wrap contact">
     <div>
       <h2>Contacto</h2>
-      <p>Escríbeme para pedidos, presupuestos de piezas a medida o cualquier consulta técnica. Respondo en un plazo de uno a dos días laborables.</p>
+      <p>Todas las consultas se atienden por correo electrónico: pedidos, presupuestos, piezas a medida, disponibilidad de productos o dudas técnicas. Respondo en un plazo de uno a dos días laborables.</p>
     </div>
-    <a class="mail" href="mailto:waretech.devices@gmail.com">waretech.devices@gmail.com</a>
+    <div class="mail-box">
+      <a class="mail" href="mailto:waretech.devices@gmail.com">waretech.devices@gmail.com</a>
+      <button class="btn line copy" type="button" data-mail="waretech.devices@gmail.com">Copiar correo</button>
+    </div>
   </div>
 </section>
 
@@ -206,6 +209,14 @@
     function restart(){clearInterval(timer); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>show((i+1)%figs.length),4000);}
     dots.children[0].classList.add('on'); restart();
   })();
+</script>
+<script>
+  // Copiar el correo (por si el ordenador no tiene un programa de correo configurado)
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.mail);b.textContent='Correo copiado';}
+    catch(e){b.textContent=b.dataset.mail;}
+    setTimeout(()=>b.textContent='Copiar correo',2500);
+  }));
 </script>
 </body>
 </html>
